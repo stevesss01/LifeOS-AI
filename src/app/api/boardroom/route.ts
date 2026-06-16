@@ -81,10 +81,15 @@ Return ONLY valid JSON:
       contents: prompt,
     });
 
-    const text = response.text
-      .replace(/```json/g, "")
-      .replace(/```/g, "")
-      .trim();
+    const raw =
+  typeof response.text === "string"
+    ? response.text
+    : "";
+
+const text = raw
+  .replace(/```json/g, "")
+  .replace(/```/g, "")
+  .trim();
 
     const result = JSON.parse(text);
 

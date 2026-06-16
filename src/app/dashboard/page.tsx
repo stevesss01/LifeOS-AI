@@ -107,12 +107,12 @@ saveMission(
 
   return (
     <main className="min-h-screen bg-black text-white">
-      <div className="max-w-7xl mx-auto px-8 py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
         <DailyBriefing />
 
         {/* Hero Section */}
         <div className="mb-10">
-          <h1 className="text-6xl font-bold mb-4">
+          <h1 className="text-4xl md:text-6xl font-bold mb-4">
             LifeOS AI
           </h1>
 
@@ -138,7 +138,7 @@ saveMission(
         </div>
 
         {/* Agent Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
           {agents.map((agent, index) => (
             <motion.div
               key={index}
@@ -189,7 +189,7 @@ saveMission(
           <button
             onClick={launchMission}
             disabled={running}
-            className="mt-6 px-8 py-3 rounded-xl bg-white text-black font-semibold hover:scale-105 transition disabled:opacity-50"
+            className="mt-6 w-full md:w-auto px-8 py-3 rounded-xl bg-white text-black font-semibold hover:scale-105 transition disabled:opacity-50"
           >
             {running ? "Running Mission..." : "Launch Mission"}
           </button>
