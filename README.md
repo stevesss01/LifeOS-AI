@@ -1,36 +1,151 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LifeOS AI
 
-## Getting Started
+LifeOS AI is an autonomous AI operating system designed to help users manage career growth, learning, opportunities, and long-term goals through intelligent AI agents.
 
-First, run the development server:
+## Features
+
+### Mission Command
+
+Submit complex goals and receive structured execution plans powered by Gemini.
+
+### Agent Workflow
+
+Visualize how AI agents collaborate:
+
+* Planner Agent
+* Research Agent
+* Analyst Agent
+* Report Agent
+
+### Mission Reports
+
+Generate professional reports including:
+
+* Executive Summary
+* Actionable Tasks
+* Required Skills
+* Strategic Recommendations
+* Expected Outcomes
+* Confidence Score
+* Difficulty Assessment
+* Timeline Estimation
+
+### Daily Briefing
+
+Personalized dashboard showing:
+
+* Current focus
+* Learning goals
+* Long-term objectives
+
+### Workflow Visualization
+
+Track mission progress through an interactive workflow graph.
+
+### PDF Export
+
+Export mission reports for future reference.
+
+---
+
+## Technology Stack
+
+### Frontend
+
+* Next.js 16
+* React
+* TypeScript
+* Tailwind CSS
+* Framer Motion
+
+### AI
+
+* Google Gemini 2.5 Flash
+* Google GenAI SDK
+
+### Storage
+
+* Local Storage
+* PDF Export
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/stevesss01/LifeOS-AI.git
+cd lifeos-ai
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create environment variables:
+
+```env
+GEMINI_API_KEY=YOUR_API_KEY
+```
+
+Run development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Current Modules
 
-To learn more about Next.js, take a look at the following resources:
+* Dashboard
+* Mission Command
+* Daily Briefing
+* Agent Workflow
+* Mission Reports
+* PDF Export
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Upcoming Modules
 
-## Deploy on Vercel
+### AI Boardroom
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Multiple expert agents debate decisions:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* Research Scientist
+* Startup Founder
+* Venture Capitalist
+* Professor
+* Future Self
+
+### Digital Twin
+
+Personal AI clone capable of strategic decision support.
+
+### Future Simulator
+
+Simulate multiple future outcomes based on career decisions.
+
+### Autopilot
+
+Autonomous execution engine for recurring goals and workflows.
+
+---
+
+## Vision
+
+LifeOS AI aims to become a personal operating system where specialized AI agents continuously assist users in achieving ambitious goals, making strategic decisions, and adapting to future opportunities.
+
+---
+
+Built with Next.js, Gemini, and Agentic AI.

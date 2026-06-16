@@ -1,0 +1,137 @@
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({
+apiKey: process.env.GEMINI_API_KEY!,
+});
+
+type MissionResult = {
+title: string;
+summary: string;
+tasks: string[];
+skills: string[];
+recommendations: string[];
+outcome: string;
+confidence: number;
+difficulty: string;
+timeline: string;
+};
+
+export async function POST(req: Request) {
+try {
+const { mission } = await req.json();
+
+if (!mission?.trim()) {
+  return Response.json(
+    {
+      success: false,
+      error: "Mission is required",
+    },
+    {
+      status: 400,
+    }
+  );
+}
+
+const prompt = `
+You are a CEO, AI strategist, startup advisor, and technology consultant with 20+ years of experience.
+
+Mission:
+${mission}
+
+User Profile:
+ECE student interested in AI Research, Internships, Startups, Python, React and Machine Learning.
+
+Return ONLY valid JSON.
+
+{
+  "title": "",
+  "summary": "",
+  "tasks": [],
+  "skills": [],
+  "recommendations": [],
+  "outcome": "",
+  "confidence": 0,
+  "difficulty": "",
+  "timeline": ""
+}
+
+Requirements:
+- Professional executive-level analysis
+- Minimum 8 tasks
+- Minimum 6 skills
+- Minimum 5 recommendations
+- Detailed summary
+- Realistic outcome
+- Return JSON only
+`;
+console.log("MISSION RECEIVED:", mission);
+console.log("API KEY EXISTS:", !!process.env.GEMINI_API_KEY);
+  const response = await ai.models.generateContent({
+  model: "gemini-2.5-flash",
+  contents: prompt,
+  });
+
+  const raw =
+  typeof response.text === "string"
+  ? response.text
+  : String(response.text);
+
+  const cleaned = raw
+  .replace(/`json/g, "")
+      .replace(/`/g, "")
+  .trim();
+
+  let result: MissionResult;
+
+  try {
+  result = JSON.parse(cleaned);
+  } catch {
+  result = {
+  title: mission,
+  summary: cleaned,
+  tasks: [
+  "Review generated analysis",
+  "Create execution plan",
+  "Prioritize highest-impact activities",
+  ],
+  skills: [
+  "Problem Solving",
+  "Communication",
+  "Research",
+  ],
+  recommendations: [
+  "Validate findings manually",
+  ],
+  outcome: cleaned,
+  confidence: 70,
+  difficulty: "Medium",
+  timeline: "To be determined",
+  };
+  }
+
+  result.tasks ??= [];
+  result.skills ??= [];
+  result.recommendations ??= [];
+
+  return Response.json({
+  success: true,
+  result,
+  });
+  } catch (error) {
+  console.error("MISSION ERROR");
+  console.error(error);
+
+  return Response.json(
+  {
+  success: false,
+  error:
+  error instanceof Error
+  ? error.message
+  : "Mission failed",
+  },
+  {
+  status: 500,
+  }
+  );
+  }
+  }
