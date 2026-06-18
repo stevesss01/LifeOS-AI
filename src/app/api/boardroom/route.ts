@@ -91,7 +91,19 @@ const text = raw
   .replace(/```/g, "")
   .trim();
 
-    const result = JSON.parse(text);
+    let result;
+
+try {
+  result = JSON.parse(text);
+} catch (error) {
+  console.error("JSON PARSE ERROR");
+  console.error(text);
+
+  return Response.json({
+    success: false,
+    error: "AI returned invalid format",
+  });
+}
 
     return Response.json({
       success: true,

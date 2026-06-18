@@ -18,7 +18,7 @@ const reportRef = useRef<HTMLDivElement>(null);
     if (!mission.trim()) return;
 
     setRunning(true);
-    setOutput("");
+    setOutput(null);
     setLogs([]);
 
     const addLog = (msg: string) => {
@@ -34,25 +34,35 @@ const reportRef = useRef<HTMLDivElement>(null);
 
       addLog("🔍 Research Agent gathering information...");
 
-      const response = await fetch("/api/mission", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          mission,
-        }),
-      });
+      
 
-      const data = await response.json();
+      const response = await fetch("/api/mission", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    mission,
+  }),
+});
+
+if (!response.ok) {
+  const errorText = await response.text();
+
+  console.error("API ERROR:");
+  console.error(errorText);
+
+  throw new Error(
+    `Mission API failed (${response.status})`
+  );
+}
+
+const data = await response.json();
       console.log("MISSION DATA:", data);
 console.log("MISSION RESULT:", data.result);
       setOutput(data.result);
 
-saveMission(
-  mission,
-  data.result
-);
+
 
       addLog("✅ Research completed");
       await new Promise((r) => setTimeout(r, 1000));
@@ -168,7 +178,7 @@ saveMission(
 
         {/* Mission Command */}
         <div
-  ref={reportRef}
+  
   className="mt-12 rounded-3xl border border-zinc-800 bg-zinc-950 p-8"
 >
           <h2 className="text-3xl font-bold mb-4">
@@ -215,10 +225,14 @@ saveMission(
   <WorkflowGraph logs={logs} />
 </div>
         {/* Mission Report */}
-        <div className="mt-12 rounded-3xl border border-zinc-800 bg-zinc-950 p-8">
-          <h2 className="text-3xl font-bold mb-6">
-            Mission Report
-          </h2>
+        <div
+  
+  className="mt-12 rounded-3xl border border-zinc-800 bg-zinc-950 p-8"
+>
+  <h2 className="text-3xl font-bold mb-6">
+    Mission Report
+  </h2>
+  
 
           {/* Logs */}
           <div className="space-y-3 mb-8">
@@ -243,11 +257,12 @@ saveMission(
           )}
 
           {/* Output */}
-{output && (
+{output &&
+ typeof output === "object" && (
 
   <div className="space-y-8">
 
-```
+
 {/* Overview Cards */}
 <div className="grid md:grid-cols-3 gap-4">
 
@@ -297,6 +312,7 @@ saveMission(
 </div>
 
 {/* Tasks */}
+{/* Tasks */}
 <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6">
 
   <h4 className="text-2xl font-semibold mb-5">
@@ -304,23 +320,42 @@ saveMission(
   </h4>
 
   <div className="space-y-3">
-    {output.tasks?.map(
-      (task: string, index: number) => (
-        <div
-          key={index}
-          className="bg-zinc-800 rounded-xl p-4"
-        >
-          <span className="text-blue-400 mr-2">
-            {index + 1}.
-          </span>
 
-          {task}
-        </div>
-      )
-    )}
+    {Array.isArray(output?.tasks) &&
+      output.tasks.map(
+        (task: any, index: number) => (
+          <div
+            key={index}
+            className="bg-zinc-800 rounded-xl p-4"
+          >
+            <div className="font-semibold text-blue-400 mb-1">
+              Task {index + 1}
+            </div>
+
+            {typeof task === "string" ? (
+              task
+            ) : (
+              <>
+                {task.priority && (
+                  <div className="text-yellow-400 text-sm mb-2">
+                    Priority: {task.priority}
+                  </div>
+                )}
+
+                <div>
+                  {task.description}
+                </div>
+              </>
+            )}
+          </div>
+        )
+      )}
+
   </div>
 
 </div>
+
+
 
 {/* Skills */}
 <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6">
@@ -331,7 +366,8 @@ saveMission(
 
   <div className="flex flex-wrap gap-3">
 
-    {output.skills?.map(
+    {Array.isArray(output?.skills) &&
+  output.skills.map(
       (skill: string, index: number) => (
         <span
           key={index}
@@ -355,7 +391,8 @@ saveMission(
 
   <div className="space-y-3">
 
-    {output.recommendations?.map(
+    {Array.isArray(output?.recommendations) &&
+  output.recommendations.map(
       (item: string, index: number) => (
         <div
           key={index}
@@ -382,7 +419,7 @@ saveMission(
   </p>
 
 </div>
-```
+
 
   </div>
 )}
