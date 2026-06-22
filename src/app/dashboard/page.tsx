@@ -61,6 +61,10 @@ const data = await response.json();
       console.log("MISSION DATA:", data);
 console.log("MISSION RESULT:", data.result);
       setOutput(data.result);
+      saveMission(
+  mission,
+  data.result
+);
 
 
 
@@ -73,10 +77,7 @@ console.log("MISSION RESULT:", data.result);
       addLog("📝 Report Agent generating report...");
       await new Promise((r) => setTimeout(r, 1000));
 
-      saveMission(
-  mission,
-  data.result
-);
+     
       addLog("🎉 Mission completed successfully");
       setTimeout(() => {
   reportRef.current?.scrollIntoView({

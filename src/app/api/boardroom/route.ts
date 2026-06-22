@@ -76,10 +76,30 @@ Return ONLY valid JSON:
 }
 `;
 
-    const response = await ai.models.generateContent({
+    let response: any;
+
+for (let attempt = 1; attempt <= 3; attempt++) {
+  try {
+    response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
       contents: prompt,
     });
+
+    break;
+  } catch (error) {
+    console.log(
+      `Boardroom attempt ${attempt} failed`
+    );
+
+    if (attempt === 3) {
+      throw error;
+    }
+
+    await new Promise((resolve) =>
+      setTimeout(resolve, 2000)
+    );
+  }
+}
 
     const raw =
   typeof response.text === "string"

@@ -90,23 +90,10 @@ Incorrect:
       !!process.env.GEMINI_API_KEY
     );
 
-    let response: any;
-
-    try {
-      response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
-      });
-    } catch (error) {
-      console.log(
-        "Primary model unavailable. Switching to fallback."
-      );
-
-      response = await ai.models.generateContent({
-        model: "gemini-1.5-flash",
-        contents: prompt,
-      });
-    }
+    const response = await ai.models.generateContent({
+  model: "gemini-2.5-flash",
+  contents: prompt,
+});
 
     const raw =
       typeof response?.text === "string"

@@ -5,6 +5,10 @@ import { usePathname } from "next/navigation";
 
 const links = [
   {
+  name: "Settings",
+  href: "/settings",
+},
+  {
     name: "Dashboard",
     href: "/dashboard",
   },
@@ -28,6 +32,11 @@ const links = [
     name: "Automations",
     href: "/automations",
   },
+  {
+  name: "History",
+  href: "/history",
+},
+  
 ];
 
 export default function Sidebar() {
