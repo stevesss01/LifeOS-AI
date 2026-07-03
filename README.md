@@ -144,7 +144,7 @@ Autonomous execution engine for recurring goals and workflows.
 
 ## Vision
 
-LifeOS AI aims to become a personal operating system where specialized AI agents continuously assist users in achieving ambitious goals, making strategic decisions, and adapting to future opportunities.
+LifeOS AI aims to become a personal operating system where specialized AI agents continuously assist users in achieving ambitious goals, making strategic decisions, and adapting to future opportunities. Feel free to give any suggetions or review.
 
 ---
 
