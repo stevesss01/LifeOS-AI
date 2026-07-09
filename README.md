@@ -148,4 +148,4 @@ LifeOS AI aims to become a personal operating system where specialized AI agents
 
 ---
 
-Built with Next.js, Gemini, and Agentic AI.
+Built with Next.js, Gemini, and Agentic AI. feel free to give any update opinion or improvements 
